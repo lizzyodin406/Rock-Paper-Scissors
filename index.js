@@ -18,9 +18,19 @@ function getComputerChoice(str1, str2, str3) {
 console.log(getComputerChoice("rock", "paper", "scissors"));
 
 
-function getHumanChoice(opt1, opt2, opt3) 
+function getHumanChoice() 
 {
-const userInput = prompt("Enter rock, paper, or scissors");
+let userInput = prompt("Enter rock, paper, or scissors");
+{
+    if (userInput === "rock") {console.log("rock")};
+}
+{
+    if (userInput === "paper") {console.log("paper")};
+
+}
+{
+    if (userInput === "scissors") {console.log("scissors")};
+}
 }
 
-prompt(getHumanChoice("rock", "paper", "scissors"));
+console.log(getHumanChoice());
