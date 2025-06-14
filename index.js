@@ -2,8 +2,6 @@
 Create list of options between Rock Paper Scissors
 Write code that gives the user either rock paper or scissors randomly
 
-
-
 */
 
 
@@ -21,33 +19,85 @@ console.log(getComputerChoice("rock", "paper", "scissors"));
 
 function getHumanChoice() {
 
-let userInput = prompt("Enter rock, paper, or scissors");
+    userInput = prompt("Enter rock, paper, or scissors").toLowerCase();
+
 {
     if (userInput === "rock") {console.log("rock")};
 }
 {
+
     if (userInput === "paper") {console.log("paper")};
 
 }
 {
+
     if (userInput === "scissors") {console.log("scissors")};
-}
+};
+    return userInput;
 }
 
-console.log(getHumanChoice());
+//console.log(getHumanChoice()); ??
 
 const humanScore = 0;
 const computerScore = 0;
-let humanChoice = getHumanChoice;
-let computerChoice = getComputerChoice;
+
+
+/*
+Create function named playRound
+add parameters humanChoice & computerChoice
+Define the parameters to use the human and computer choices as arguments
+
+*/
+
+
 
 function playRound(humanChoice, computerChoice) {
-    humanChoice = humanChoice.toLowerCase() === humanChoice.toUpperCase();
-
-    if (getHumanChoice === "rock" && getComputerChoice === "paper") {
-        console.log("You lose! Paper beats Rock!");
+    
+    if (
+        (humanChoice === "rock" && computerChoice === "paper") ||
+        (humanChoice === "paper" && computerChoice === "scissors") ||
+        (humanChoice === "scissors" && computerChoice === "rock")
+    )
+    {
+       console.log(`You lose! ${computerChoice} beats ${humanChoice}!`);
+        
     }
+    if (
+        (humanChoice === "rock" && computerChoice === "scissors") ||
+        (humanChoice === "paper" && computerChoice === "rock") ||
+        (humanChoice === "scissors" && computerChoice === "paper") 
+)
+    {
+         console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
+    }
+    if (
+        (humanChoice === "rock" && computerChoice === "rock") ||
+        (humanChoice === "scissors" && computerChoice === "scissors") ||
+        (humanChoice === "paper" && computerChoice === "paper")
+    )
+        {
+             console.log(`You tied! You both picked ${computerChoice}`);
+        }
+
+   
+}
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
+
+/*
+Write a function named playGame
+Call playRound in the function
+Have this function keep score
+Have this function declare a winner
+
+
+function playGame(playRound) {
+
 
 }
 
-console.log(playRound(getHumanChoice, getComputerChoice));
+console.log(playGame());
+*/
