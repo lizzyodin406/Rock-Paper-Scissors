@@ -51,8 +51,7 @@ function getHumanChoice() {
 
 //console.log(getHumanChoice()); ??
 
-const humanScore = 0;
-const computerScore = 0;
+
 
 
 /*
@@ -63,8 +62,8 @@ Define the parameters to use the human and computer choices as arguments
 */
 
 
-console.log
-function playRound(humanChoice, computerChoice) {
+
+/*function playRound(humanChoice, computerChoice) {
     
     if (
         (humanChoice === "rock" && computerChoice === "paper") ||
@@ -81,7 +80,7 @@ function playRound(humanChoice, computerChoice) {
         (humanChoice === "scissors" && computerChoice === "paper")
 )
     {
-     console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
+     console.log(`You win! ${humanChoice} beats ${computerChoice}! Score is now Human: ${humanScore++} & Computer: ${computerScore++}`);
     }
     if (
         (humanChoice === "rock" && computerChoice === "rock") ||
@@ -92,25 +91,63 @@ function playRound(humanChoice, computerChoice) {
          console.log(`You tied! You both picked ${computerChoice}`);
         }
 }
+*/
+
+let humanScore = 0;
+let computerScore = 0;
 
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
 
-playRound(humanSelection, computerSelection);
+
+
 
 /*
 Write a function named playGame
 Call playRound in the function
 Have this function keep score
 Have this function declare a winner
-
+*/
 
 function playGame(playRound) {
 
-
+    function playRound(humanChoice, computerChoice) {
+    
+        if (
+            (humanChoice === "rock" && computerChoice === "paper") ||
+            (humanChoice === "paper" && computerChoice === "scissors") ||
+            (humanChoice === "scissors" && computerChoice === "rock")
+        )
+        {
+           console.log(`You lose! ${humanChoice} does not beat ${computerChoice}!`);
+            
+        }
+        if (
+            (humanChoice === "rock" && computerChoice === "scissors") ||
+            (humanChoice === "paper" && computerChoice === "rock") ||
+            (humanChoice === "scissors" && computerChoice === "paper")
+    )
+        {
+            console.log(`You win! ${humanChoice} beats ${computerChoice}! Score is now Human: ${humanScore++} & Computer: ${computerScore++}`);
+        }
+        if (
+            (humanChoice === "rock" && computerChoice === "rock") ||
+            (humanChoice === "scissors" && computerChoice === "scissors") ||
+            (humanChoice === "paper" && computerChoice === "paper")
+        )
+            {
+             console.log(`You tied! You both picked ${computerChoice}`);
+            }
+    }
+    playRound(humanSelection, computerSelection);
 }
 
-console.log(playGame());
-*/ 
+
+playGame();
+playGame();
+playGame();
+playGame();
+playGame();
+
 
