@@ -18,10 +18,13 @@ Write code that gives the user either rock paper or scissors randomly
 
     function getComputerChoice() {
         const choices = ["rock", "paper", "scissors"];
-        return choices[Math.floor(Math.random() * 3)]; 
+        let result = choices[Math.floor(Math.random() * 3)]
+        console.log(result);
+        return result;
+        
     }
+    
 
-    console.log(getComputerChoice()); 
 
 
 
@@ -69,13 +72,13 @@ function playRound(humanChoice, computerChoice) {
         (humanChoice === "scissors" && computerChoice === "rock")
     )
     {
-       console.log(`You lose! ${computerChoice} beats ${humanChoice}!`);
+       console.log(`You lose! ${humanChoice} does not beat ${computerChoice}!`);
         
     }
     if (
         (humanChoice === "rock" && computerChoice === "scissors") ||
         (humanChoice === "paper" && computerChoice === "rock") ||
-        (humanChoice === "scissors" && computerChoice === "paper") 
+        (humanChoice === "scissors" && computerChoice === "paper")
 )
     {
      console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
@@ -88,8 +91,6 @@ function playRound(humanChoice, computerChoice) {
         {
          console.log(`You tied! You both picked ${computerChoice}`);
         }
-
-   
 }
 
 const humanSelection = getHumanChoice();
