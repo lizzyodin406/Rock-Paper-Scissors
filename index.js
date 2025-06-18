@@ -19,7 +19,7 @@ Write code that gives the user either rock paper or scissors randomly
     function getComputerChoice() {
         const choices = ["rock", "paper", "scissors"];
         let result = choices[Math.floor(Math.random() * 3)]
-        console.log(result);
+        console.log("Computer chose: " + result);
         return result;
         
     }
@@ -33,16 +33,16 @@ function getHumanChoice() {
     const userInput = prompt("Enter rock, paper, or scissors").toLowerCase();
 
 {
-    if (userInput === "rock") {console.log("rock")};
+    if (userInput === "rock") {console.log("Human chose: rock")};
 }
 {
 
-    if (userInput === "paper") {console.log("paper")};
+    if (userInput === "paper") {console.log("Human chose:paper")};
 
 }
 {
 
-    if (userInput === "scissors") {console.log("scissors")};
+    if (userInput === "scissors") {console.log("Human chose: scissors")};
 };
     return userInput;
 }
