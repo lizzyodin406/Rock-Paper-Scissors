@@ -97,9 +97,9 @@ function playGame() {
     }
 
     
-    if (humanScore === 3 || computerScore === 3) {
+    if (humanScore === 3) {
         alert("You win this game!");
-    } else {
+    } else if (computerScore === 3) {
         alert("Computer wins the game!");
     }
 }
